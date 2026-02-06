@@ -153,13 +153,13 @@ MariaDB [db_tka2026]> select min(matematika) from nilai_tka2026;
 +-----------------+
 1 row in set (0.000 sec)
 
-MariaDB [db_tka2026]> select nama, jurusan, kelas,max(binggris) from nilai_tka2026;
-+------+---------+-------+---------------+
-| nama | jurusan | kelas | max(binggris) |
-+------+---------+-------+---------------+
-| Andi | RPL     | XII   |            92 |
-+------+---------+-------+---------------+
-1 row in set (0.001 sec)
+MariaDB [db_tka2026]> select nama, jurusan, kelas, binggris from nilai_tka2026 where binggris = (select max(binggris) from nilai_tka2026);
++------+---------+-------+----------+
+| nama | jurusan | kelas | binggris |
++------+---------+-------+----------+
+| Vina | RPL     | XIII  |       92 |
++------+---------+-------+----------+
+1 row in set (0.081 sec)
 
 MariaDB [db_tka2026]> select count(*) from nilai_tka2026;
 +----------+
@@ -380,4 +380,5 @@ MariaDB [db_tka2026]> select nama, jurusan, kelas, (bindo + matematika + binggri
 | Umar  | DKV     | XII   |        445 |
 | Rizky | TP      | XIII  |        410 |
 +-------+---------+-------+------------+
+
 25 rows in set (0.001 sec)
